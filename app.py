@@ -7,10 +7,10 @@ import os
 
 load_dotenv()
 
-genai.configure(api_key = getenv("GOOGLE_API_KEY"))
+genai.configure(api_key = os.getenv("GOOGLE_API_KEY"))
 
 def get_gemini_response(input,image,prompt):
-    model = genai.GenerativeModel('gemini-pro-vision')
+    model = genai.GenerativeModel('gemini-1.5-pro')
     response = model.generate_content([input,image[0],prompt])
     return response.text
 
@@ -46,3 +46,10 @@ input_prompt = """
  recieve input image as invoice and you will have to 
  answer questions based on the input image.
 """
+
+if submit:
+    image_data = input_imaage_setup(uploaded_file)
+    response = get_gemini_response(input_prompt,image_data,input)
+
+    st.subheader("The Response is")
+    st.write(response)
